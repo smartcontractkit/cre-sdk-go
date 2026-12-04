@@ -18,6 +18,12 @@ func TestRegionUnmarshalText(t *testing.T) {
 		assert.Equal(t, AwsUsWest2, r)
 	})
 
+	t.Run("known us-east-2 region", func(t *testing.T) {
+		var r Region
+		require.NoError(t, r.UnmarshalText([]byte("us-east-2")))
+		assert.Equal(t, AwsUsEast2, r)
+	})
+
 	t.Run("unknown region", func(t *testing.T) {
 		var r Region
 		err := r.UnmarshalText([]byte("mars-central-1"))
@@ -30,6 +36,12 @@ func TestNitroRegionUnmarshalText(t *testing.T) {
 		var r NitroRegion
 		require.NoError(t, r.UnmarshalText([]byte("us-west-2")))
 		assert.Equal(t, NitroUsWest2, r)
+	})
+
+	t.Run("known us-east-2 region", func(t *testing.T) {
+		var r NitroRegion
+		require.NoError(t, r.UnmarshalText([]byte("us-east-2")))
+		assert.Equal(t, NitroUsEast2, r)
 	})
 
 	t.Run("unknown region", func(t *testing.T) {
@@ -52,6 +64,18 @@ func TestAnyTeeInRegionsToRequirements(t *testing.T) {
 		assert.True(t, proto.Equal(want, got))
 	})
 
+	t.Run("with us-east-2 region", func(t *testing.T) {
+		got := AnyTeeInRegions{Regions: []Region{AwsUsEast2}}.toRequirements()
+		want := &sdk.Requirements{Tee: &sdk.Tee{Item: &sdk.Tee_AnyRegions{AnyRegions: &sdk.Regions{Regions: []string{"us-east-2"}}}}}
+		assert.True(t, proto.Equal(want, got))
+	})
+
+	t.Run("with both supported regions", func(t *testing.T) {
+		got := AnyTeeInRegions{Regions: []Region{AwsUsWest2, AwsUsEast2}}.toRequirements()
+		want := &sdk.Requirements{Tee: &sdk.Tee{Item: &sdk.Tee_AnyRegions{AnyRegions: &sdk.Regions{Regions: []string{"us-west-2", "us-east-2"}}}}}
+		assert.True(t, proto.Equal(want, got))
+	})
+
 	t.Run("nil regions emits empty slice", func(t *testing.T) {
 		got := AnyTeeInRegions{}.toRequirements()
 		regions := got.Tee.GetAnyRegions().GetRegions()
@@ -65,6 +89,16 @@ func TestOneOfTeesToRequirements(t *testing.T) {
 		want := &sdk.Requirements{Tee: &sdk.Tee{Item: &sdk.Tee_TeeTypesAndRegions{
 			TeeTypesAndRegions: &sdk.TeeTypesAndRegions{TeeTypeAndRegions: []*sdk.TeeTypeAndRegions{
 				{Type: sdk.TeeType_TEE_TYPE_AWS_NITRO, Regions: []string{"us-west-2"}},
+			}},
+		}}}
+		assert.True(t, proto.Equal(want, got), "got %v want %v", got, want)
+	})
+
+	t.Run("nitro with us-east-2 region", func(t *testing.T) {
+		got := OneOfTees{Nitro{Regions: []NitroRegion{NitroUsEast2}}}.toRequirements()
+		want := &sdk.Requirements{Tee: &sdk.Tee{Item: &sdk.Tee_TeeTypesAndRegions{
+			TeeTypesAndRegions: &sdk.TeeTypesAndRegions{TeeTypeAndRegions: []*sdk.TeeTypeAndRegions{
+				{Type: sdk.TeeType_TEE_TYPE_AWS_NITRO, Regions: []string{"us-east-2"}},
 			}},
 		}}}
 		assert.True(t, proto.Equal(want, got), "got %v want %v", got, want)
@@ -116,11 +150,23 @@ func TestTeesUnmarshalJSON_AnyTeeInRegions(t *testing.T) {
 	assert.Equal(t, AnyTeeInRegions{Regions: []Region{AwsUsWest2}}, got.TeeConstraint)
 }
 
+func TestTeesUnmarshalJSON_AnyTeeInRegionsUsEast2(t *testing.T) {
+	var got Tees
+	require.NoError(t, json.Unmarshal([]byte(`{"regions":["us-east-2"]}`), &got))
+	assert.Equal(t, AnyTeeInRegions{Regions: []Region{AwsUsEast2}}, got.TeeConstraint)
+}
+
 func TestTeesUnmarshalJSON_OneOfTees(t *testing.T) {
 	t.Run("nitro with regions", func(t *testing.T) {
 		var got Tees
 		require.NoError(t, json.Unmarshal([]byte(`[{"tee":"nitro","regions":["us-west-2"]}]`), &got))
 		assert.Equal(t, OneOfTees{Nitro{Regions: []NitroRegion{NitroUsWest2}}}, got.TeeConstraint)
+	})
+
+	t.Run("nitro with us-east-2 region", func(t *testing.T) {
+		var got Tees
+		require.NoError(t, json.Unmarshal([]byte(`[{"tee":"nitro","regions":["us-east-2"]}]`), &got))
+		assert.Equal(t, OneOfTees{Nitro{Regions: []NitroRegion{NitroUsEast2}}}, got.TeeConstraint)
 	})
 
 	t.Run("nitro without regions", func(t *testing.T) {
