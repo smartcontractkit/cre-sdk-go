@@ -3,7 +3,7 @@ module github.com/smartcontractkit/cre-sdk-go/capabilities/scheduler/workflow
 go 1.25.3
 
 require (
-	github.com/smartcontractkit/chainlink-protos/cre/go v0.0.0-20261103151748-aa8c64acc53c
+	github.com/smartcontractkit/chainlink-protos/cre/go v0.0.0-20261207104951-74e1dc5767b8
 	github.com/smartcontractkit/cre-sdk-go v1.16.1-0.20260805200504-1708ea3f9933
 	github.com/stretchr/testify v1.11.1
 	google.golang.org/protobuf v1.36.11
@@ -23,5 +23,3 @@ require (
 )
 
 replace github.com/smartcontractkit/cre-sdk-go => ../../..
-
-replace github.com/smartcontractkit/chainlink-protos/cre/go => ../../../../chainlink-protos/cre/go
