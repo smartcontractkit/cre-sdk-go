@@ -86,11 +86,12 @@ type Region string
 
 const (
 	AwsUsWest2 Region = "us-west-2"
+	AwsUsEast2 Region = "us-east-2"
 )
 
 func (r *Region) UnmarshalText(b []byte) error {
 	switch v := Region(b); v {
-	case AwsUsWest2:
+	case AwsUsWest2, AwsUsEast2:
 		*r = v
 		return nil
 	default:
@@ -104,11 +105,12 @@ type NitroRegion string
 
 const (
 	NitroUsWest2 = NitroRegion(AwsUsWest2)
+	NitroUsEast2 = NitroRegion(AwsUsEast2)
 )
 
 func (r *NitroRegion) UnmarshalText(b []byte) error {
 	switch v := NitroRegion(b); v {
-	case NitroUsWest2:
+	case NitroUsWest2, NitroUsEast2:
 		*r = v
 		return nil
 	default:
