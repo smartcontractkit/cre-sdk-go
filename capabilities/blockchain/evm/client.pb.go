@@ -1801,7 +1801,7 @@ const file_capabilities_blockchain_evm_v1alpha_client_proto_rawDesc = "" +
 	"\bTxStatus\x12\x13\n" +
 	"\x0fTX_STATUS_FATAL\x10\x00\x12\x16\n" +
 	"\x12TX_STATUS_REVERTED\x10\x01\x12\x15\n" +
-	"\x11TX_STATUS_SUCCESS\x10\x022\xe3\x1b\n" +
+	"\x11TX_STATUS_SUCCESS\x10\x022\x80\x1c\n" +
 	"\x06Client\x12\x80\x01\n" +
 	"\fCallContract\x128.capabilities.blockchain.evm.v1alpha.CallContractRequest\x1a6.capabilities.blockchain.evm.v1alpha.CallContractReply\x12z\n" +
 	"\n" +
@@ -1813,8 +1813,8 @@ const file_capabilities_blockchain_evm_v1alpha_client_proto_rawDesc = "" +
 	"\x0eHeaderByNumber\x12:.capabilities.blockchain.evm.v1alpha.HeaderByNumberRequest\x1a8.capabilities.blockchain.evm.v1alpha.HeaderByNumberReply\x12v\n" +
 	"\n" +
 	"LogTrigger\x12<.capabilities.blockchain.evm.v1alpha.FilterLogTriggerRequest\x1a(.capabilities.blockchain.evm.v1alpha.Log0\x01\x12}\n" +
-	"\vWriteReport\x127.capabilities.blockchain.evm.v1alpha.WriteReportRequest\x1a5.capabilities.blockchain.evm.v1alpha.WriteReportReply\x1a\xa8\x12\x82\xb5\x18\xa3\x12\b\x01\x12\tevm@1.0.0\x1a\x93\x12\n" +
-	"\rChainSelector\x12\x81\x12\x12\xfe\x11\n" +
+	"\vWriteReport\x127.capabilities.blockchain.evm.v1alpha.WriteReportRequest\x1a5.capabilities.blockchain.evm.v1alpha.WriteReportReply\x1a\xc5\x12\x82\xb5\x18\xc0\x12\b\x01\x12\tevm@1.0.0\x1a\xb0\x12\n" +
+	"\rChainSelector\x12\x9e\x12\x12\x9b\x12\n" +
 	"\x17\n" +
 	"\vadi-mainnet\x10\xfc\xf0\xe6·\xe7ݪ8\n" +
 	"\x18\n" +
@@ -1944,7 +1944,9 @@ const file_capabilities_blockchain_evm_v1alpha_client_proto_rawDesc = "" +
 	"\"\n" +
 	"\x16tempo-testnet-moderato\x10\x93\x9b\xc0\xe9䄍\xb0u\n" +
 	"\x1b\n" +
-	"\x0exlayer-testnet\x10ɾ\xa1\xb4\xad̼ݍ\x01b\x06proto3"
+	"\x0exlayer-testnet\x10ɾ\xa1\xb4\xad̼ݍ\x01\n" +
+	"\x1b\n" +
+	"\x0ezksync-testnet\x10\xa7\xbb\xb8\xdc꼣\xbb\xf9\x01b\x06proto3"
 
 var (
 	file_capabilities_blockchain_evm_v1alpha_client_proto_rawDescOnce sync.Once
