@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/ethereum/go-ethereum v1.17.2
-	github.com/smartcontractkit/chainlink-protos/cre/go v0.0.0-20261207193447-4e654731823b
+	github.com/smartcontractkit/chainlink-protos/cre/go v0.0.0-20261210032328-0ddf166f2e3b
 	github.com/smartcontractkit/cre-sdk-go v1.16.1-0.20260805200504-1708ea3f9933
 	github.com/stretchr/testify v1.12.1
 	google.golang.org/protobuf v1.36.11

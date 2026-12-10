@@ -581,6 +581,8 @@ const TempoTestnetModerato = 8457817439310187923
 
 const XlayerTestnet = 10212741611335999305
 
+const ZksyncTestnet = 17975710984556125607
+
 func ChainSelectorFromName(name string) (uint64, error) {
 	switch name {
 	case "adi-mainnet":
@@ -713,6 +715,8 @@ func ChainSelectorFromName(name string) (uint64, error) {
 		return TempoTestnetModerato, nil
 	case "xlayer-testnet":
 		return XlayerTestnet, nil
+	case "zksync-testnet":
+		return ZksyncTestnet, nil
 	default:
 		return 0, errors.New("unknown ChainSelector" + name)
 	}
