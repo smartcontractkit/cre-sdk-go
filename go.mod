@@ -5,7 +5,7 @@ go 1.25.3
 require (
 	github.com/ethereum/go-ethereum v1.17.2
 	github.com/shopspring/decimal v1.4.0
-	github.com/smartcontractkit/chainlink-protos/cre/go v0.0.0-20261207104951-74e1dc5767b8
+	github.com/smartcontractkit/chainlink-protos/cre/go v0.0.0-20261211113238-e3a5e887752d
 	github.com/stretchr/testify v1.11.1
 	google.golang.org/protobuf v1.36.11
 )

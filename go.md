@@ -52,8 +52,10 @@ flowchart LR
 	cre-sdk-go/capabilities/scheduler/cron/generate --> capabilities/libs
 	cre-sdk-go/capabilities/scheduler/cron/generate --> cre-sdk-go
 	click cre-sdk-go/capabilities/scheduler/cron/generate href "https://github.com/smartcontractkit/cre-sdk-go"
-	cre-sdk-go/capabilities/scheduler/workflow --> cre-sdk-go
-	click cre-sdk-go/capabilities/scheduler/workflow href "https://github.com/smartcontractkit/cre-sdk-go"
+	cre-sdk-go/capabilities/scheduler/workflowscheduled --> cre-sdk-go
+	click cre-sdk-go/capabilities/scheduler/workflowscheduled href "https://github.com/smartcontractkit/cre-sdk-go"
+	cre-sdk-go/capabilities/scheduler/workflowscheduler --> cre-sdk-go
+	click cre-sdk-go/capabilities/scheduler/workflowscheduler href "https://github.com/smartcontractkit/cre-sdk-go"
 	cre-sdk-go/generator/protoc-gen-cre --> chainlink-common
 	click cre-sdk-go/generator/protoc-gen-cre href "https://github.com/smartcontractkit/cre-sdk-go"
 	freeport
@@ -89,7 +91,8 @@ flowchart LR
 		 cre-sdk-go/capabilities/networking/http
 		 cre-sdk-go/capabilities/scheduler/cron
 		 cre-sdk-go/capabilities/scheduler/cron/generate
-		 cre-sdk-go/capabilities/scheduler/workflow
+		 cre-sdk-go/capabilities/scheduler/workflowscheduled
+		 cre-sdk-go/capabilities/scheduler/workflowscheduler
 		 cre-sdk-go/generator/protoc-gen-cre
 	end
 	click cre-sdk-go-repo href "https://github.com/smartcontractkit/cre-sdk-go"

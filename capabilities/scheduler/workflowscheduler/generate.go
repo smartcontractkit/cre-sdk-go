@@ -1,2 +1,2 @@
 //go:generate go run ./generate
-package workflow
+package workflowscheduler

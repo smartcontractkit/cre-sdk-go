@@ -12,7 +12,7 @@ func main() {
 	}
 	if err := gen.Generate(&pkg.CapabilityConfig{
 		Category:     "scheduler",
-		Pkg:          "workflow",
+		Pkg:          "workflowscheduler",
 		MajorVersion: 1,
 		Files:        []string{"client.proto"},
 	}); err != nil {
