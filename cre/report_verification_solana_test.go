@@ -471,6 +471,7 @@ func Test_ParseReportWithConfig_SolanaProductionReport(t *testing.T) {
 		report, err := cre.ParseReportWithConfig(runtime, solanaRawReport, solanaReportSigs, solanaReportContext, config)
 
 		require.NoError(t, err)
+		assert.Equal(t, uint64(13628475), report.SeqNr())
 		accepted := report.X_GeneratedCodeOnly_Unwrap().Sigs
 		require.Len(t, accepted, len(solanaReportSigIds))
 		for i, sig := range accepted {
