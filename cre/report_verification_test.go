@@ -22,7 +22,7 @@ var rawReport = mustDecodeHex("010d46e9e05b28a322cd96c94f1f60c236a1b52bd446d9839
 
 const reportBody = "Hello, World!"
 const reportExecID = "0d46e9e05b28a322cd96c94f1f60c236a1b52bd446d98396f1a84afae388836a"
-const reportSeqNr = uint64(0)
+const reportSeqNr = uint64(0x01612bcb)
 
 var reportDigest = reportContext[:32]
 

@@ -121,12 +121,15 @@ func ParseReportWithConfig(runtime Runtime, rawReport []byte, signatures [][]byt
 	}
 
 	// Extract ConfigDigest and SeqNr from the report context when present.
-	// Standard layout: bytes 0-31 = ConfigDigest, bytes 32-39 = SeqNr (big-endian uint64).
+	// Layout (OCR RawReportContext): bytes 0-31 = ConfigDigest, bytes 59-62 = SeqNr (big-endian uint32),
+	// byte 63 = round (always 0), bytes 64-95 = extra hash (always zero).
 	var configDigest []byte
 	var seqNr uint64
-	if len(reportContext) >= 40 {
+	if len(reportContext) >= 32 {
 		configDigest = reportContext[:32]
-		seqNr = binary.BigEndian.Uint64(reportContext[32:40])
+	}
+	if len(reportContext) >= 63 {
+		seqNr = uint64(binary.BigEndian.Uint32(reportContext[59:63]))
 	}
 
 	report := &Report{
